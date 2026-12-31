@@ -7,7 +7,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - run: unzip -o "$(git log --diff-filter=AM --name-only --pretty=format: -- '*.zip' | grep . | head -1)"
+      - run: |
+          ZIP=$(git log --diff-filter=AM --name-only --pretty=format: -- '*.zip' | grep . | head -1)
+          unzip -o "$ZIP"
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
